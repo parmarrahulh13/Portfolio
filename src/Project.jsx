@@ -128,7 +128,7 @@ function Project() {
         </div>
 
         <a
-          href="https://github.com/"
+          href="https://github.com/parmarrahulh13"
           target="_blank"
           rel="noreferrer"
           className="view-all"
