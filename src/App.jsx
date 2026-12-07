@@ -5,6 +5,8 @@ import Intro from "./Intro";
 import Home from "./Home";
 import Skills from "./Skills";
 import About from "./About";
+import Project from "./Project";
+import Contact from "./Contact";
 import "./App.css";
 
 function App() {
@@ -20,6 +22,8 @@ function App() {
           <Home />
           <Skills />
           <About />
+          <Project/>
+          <Contact/>
         </main>
       )}
     </AnimatePresence>

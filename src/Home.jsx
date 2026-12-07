@@ -1,29 +1,30 @@
 import "./Home.css";
-import heroimg from "./assets/hero-img.png";
+import heroimg from "./assets/hero-image.png";
 
 function Home() {
   return (
-    <section className="Home" style={{ backgroundImage: `url(${heroimg})` }}>
+    <section className="Home"  id="Home"style={{ backgroundImage: `url(${heroimg})` }}>
       <div className="Home-content">
         <p className="Home-label">
-          <span>●</span> FULL-STACK DEVELOPER
+           Hi! I'm Rahul Parmar
         </p>
 
         <h1>
-          Building digital
-          <span> experiences </span>
-          that actually work.
+          Frontend Developer
+          
         </h1>
 
         <p className="Home-description">
-          I build modern, responsive web applications with React, Node.js,
-          Express, and MongoDB — from beautiful interfaces to powerful backend
-          systems.
+          Passionate developer focused on building responsive, interactive and user-friendly web applications. Always learning, always building
         </p>
 
         <div className="Home-buttons">
-          <button>View My Work →</button>
-          <button className="secondary-btn">Let's Talk</button>
+          <a href="#projects"><button id="">View My Work →</button></a>
+          <button className="secondary-btn"><a
+                 href="/Resume.pdf"
+                 
+                  
+            >Download CV</a></button>
         </div>
 
         <p className="availability">

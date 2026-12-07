@@ -1,34 +1,63 @@
 import "./Navbar.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function Navbar({ websitename }) {
-  const [iswhite, setIswhite] = useState(false);
+  const [activeSection, setActiveSection] = useState("Home");
+
+  useEffect(() => {
+    const sections = document.querySelectorAll("#Home, #about, #contact");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        threshold: 0.3,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="navbar">
+      <h3>Portfolio</h3>
+
       <ul className="nav-link">
+
         <li>
-          
-            <h3>Portfolio</h3>
-          
-        </li>
-        <li>
-          <a href="#">Home</a>
+          <a
+            href="#Home"
+            className={activeSection === "Home" ? "active" : ""}
+          >
+            Home
+          </a>
         </li>
 
         <li>
-          <a href="#">About</a>
-        </li>
-        <li>
-          <a href="#">Service</a>
-        </li>
-        <li>
-          <a href="#">Contact</a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="fa-solid fa-grip-lines"></i>
+          <a
+            href="#about"
+            className={activeSection === "about" ? "active" : ""}
+          >
+            About
           </a>
         </li>
+
+        <li>
+          <a
+            href="#contact"
+            className={activeSection === "contact" ? "active" : ""}
+          >
+            Contact
+          </a>
+        </li>
+
       </ul>
     </div>
   );
